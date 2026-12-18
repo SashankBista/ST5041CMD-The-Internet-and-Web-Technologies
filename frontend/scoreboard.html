@@ -5,16 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scoreboard | Rootline</title>
 <meta name="description" content="Host capture-the-flag events: challenges, teams, flag checking and live scoring in one place.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a href="index.html" class="brand">
+    <a href="dashboard.html" class="brand">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18"/><path d="M12 11l-6 6"/><path d="M12 11l6 6"/><path d="M8 3h8"/></svg>
       rootline
     </a>
@@ -26,48 +23,169 @@
     </ul>
     <div class="nav__sp"></div>
     <div class="nav__r">
-      <details class="who"><summary>NB</summary><div><span class="who__n">nullbyte · player</span><a href="dashboard.html">Dashboard</a><a href="submissions.html">My submissions</a><a href="challenges.html">Challenges</a><a href="index.html">Sign out</a></div></details>
+      <details class="who"><summary>NB</summary><div><span class="who__n">nullbyte · player</span><a href="dashboard.html">Dashboard</a><a href="challenges.html">Challenges</a><a href="team.html">My team</a><a href="profile.html">My profile</a><a href="submissions.html">My submissions</a><a href="settings.html">Settings</a><a href="index.html">Sign out</a></div></details>
       <button class="burger" aria-label="Menu">Menu</button>
     </div>
   </div>
 </header>
 
 <main>
-<div class="wrap page-pad">
-  <div class="head">
-    <h1>Scoreboard</h1>
-    <p>Visible to signed-in players only.</p>
+<div class="wrap dash">
+  <div class="dash__head">
+    <div>
+      <h1>Scoreboard</h1>
+      <p>Visible to signed-in players only.</p>
+      <div class="statline"><span><b>48</b> teams</span><span><b>1,284</b> submissions</span><span><b>14:05</b> event time</span></div>
+    </div>
+    <div class="row2"><span class="mono" id="sb-updated">Updated 14:05:00</span><button type="button" class="btn btn--sm" id="sb-refresh">Refresh</button></div>
   </div>
   <div class="fbar">
-    <div class="fbar__l"><span>Active in the last</span>
-      <div class="tags"><button type="button" class="tag on" data-win="all">Any time</button><button type="button" class="tag" data-win="1440">Day</button><button type="button" class="tag" data-win="60">Hour</button></div>
+    <div class="fchips" id="sb-scope" aria-label="Which teams to show">
+      <button type="button" class="fchip on" data-scope="all">All teams</button>
+      <button type="button" class="fchip" data-scope="top">Top 10</button>
+      <button type="button" class="fchip" data-scope="me">My team</button>
     </div>
-    <div class="fbar__r"><span class="mono" id="sb-updated">Updated 14:05:00</span><button type="button" class="btn btn--sm" id="sb-refresh">Refresh</button></div>
+    <label class="fsel"><span>Active in the last</span>
+      <select class="in" id="sb-win" aria-label="Activity window"><option value="all">Any time</option><option value="1440">Day</option><option value="60">Hour</option></select>
+    </label>
   </div>
-  <div class="tbl"><table>
-    <thead><tr><th>Rank</th><th>Team</th><th class="n">Solves</th><th class="n">Score</th><th>Last solve</th></tr></thead>
-    <tbody id="sb-body">
-          <tr data-min="3"><td class="mono">1</td><td>r00tkit</td><td class="n">22</td><td class="n">6,400</td><td class="mono">14:02:11</td></tr>
-          <tr data-min="17"><td class="mono">2</td><td>stackoverflown</td><td class="n">20</td><td class="n">5,950</td><td class="mono">13:48:30</td></tr>
-          <tr class="me" data-min="24"><td class="mono">3</td><td>nullbyte (you)</td><td class="n">19</td><td class="n">5,700</td><td class="mono">13:41:02</td></tr>
-          <tr data-min="53"><td class="mono">4</td><td>segfault</td><td class="n">17</td><td class="n">5,100</td><td class="mono">13:12:47</td></tr>
-          <tr data-min="70"><td class="mono">5</td><td>0xdeadbeef</td><td class="n">15</td><td class="n">4,350</td><td class="mono">12:55:09</td></tr>
-          <tr data-min="85"><td class="mono">6</td><td>packet_loss</td><td class="n">14</td><td class="n">4,100</td><td class="mono">12:40:31</td></tr>
-          <tr data-min="127"><td class="mono">7</td><td>sudo_su</td><td class="n">13</td><td class="n">3,800</td><td class="mono">11:58:12</td></tr>
-          <tr data-min="165"><td class="mono">8</td><td>zero_day</td><td class="n">12</td><td class="n">3,500</td><td class="mono">11:20:44</td></tr>
-          <tr data-min="198"><td class="mono">9</td><td>null_pointer</td><td class="n">11</td><td class="n">3,150</td><td class="mono">10:47:03</td></tr>
-          <tr data-min="230"><td class="mono">10</td><td>fuzzy_bunny</td><td class="n">10</td><td class="n">2,900</td><td class="mono">10:15:26</td></tr>
-          <tr data-min="253" data-more="1"><td class="mono">11</td><td>heap_spray</td><td class="n">9</td><td class="n">2,600</td><td class="mono">09:52:18</td></tr>
-          <tr data-min="265" data-more="1"><td class="mono">12</td><td>bit_flip</td><td class="n">8</td><td class="n">2,250</td><td class="mono">09:40:51</td></tr>
-          <tr data-min="274" data-more="1"><td class="mono">13</td><td>tcp_syn</td><td class="n">7</td><td class="n">1,900</td><td class="mono">09:31:07</td></tr>
-          <tr data-min="287" data-more="1"><td class="mono">14</td><td>cache_miss</td><td class="n">6</td><td class="n">1,500</td><td class="mono">09:18:33</td></tr>
-          <tr data-min="300" data-more="1"><td class="mono">15</td><td>dead_code</td><td class="n">5</td><td class="n">1,100</td><td class="mono">09:05:40</td></tr>
-          <tr id="sb-empty" hidden><td colspan="5" class="empty">No solves yet. Be the first.</td></tr>
-    </tbody></table></div>
+  <div class="tbl">
+    <table id="sb-table">
+      <thead>
+        <tr><th>Rank</th><th>Team</th><th class="n">Solves</th><th class="n">Score</th><th class="hide-sm">Trend</th><th class="hide-sm">Last solve</th></tr>
+      </thead>
+      <tbody id="sb-body">
+        <tr data-rank="1" data-min="3">
+          <td class="mono rank rank-1">1</td>
+          <td>r00tkit</td>
+          <td class="n">22</td>
+          <td class="n">6,400</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,17.1 7.4,16.8 14.8,16.5 22.2,16.3 29.5,15.3 36.9,14.9 44.3,12.6 51.7,11.6 59.1,8.8 66.5,6.4 73.8,5.1 81.2,3.7 88.6,3.5 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">14:02:11</td>
+        </tr>
+        <tr data-rank="2" data-min="17">
+          <td class="mono rank rank-2">2</td>
+          <td>stackoverflown</td>
+          <td class="n">20</td>
+          <td class="n">5,950</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,21.8 7.4,19.6 14.8,16.4 22.2,16.3 29.5,14.8 36.9,14.7 44.3,14.1 51.7,12.2 59.1,11.7 66.5,11.2 73.8,9.9 81.2,7.0 88.6,4.2 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">13:48:30</td>
+        </tr>
+        <tr class="me" data-rank="3" data-min="24">
+          <td class="mono rank rank-3">3</td>
+          <td><a href="team.html">nullbyte</a> <span class="sub">you</span></td>
+          <td class="n">19</td>
+          <td class="n">5,700</td>
+          <td class="hide-sm spark-cell"><svg class="spark spark--me" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,18.9 7.4,16.8 14.8,16.6 22.2,14.7 29.5,13.6 36.9,11.3 44.3,9.8 51.7,8.7 59.1,5.3 66.5,5.0 73.8,4.8 81.2,2.9 88.6,2.3 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">13:41:02</td>
+        </tr>
+        <tr data-rank="4" data-min="53">
+          <td class="mono rank">4</td>
+          <td>segfault</td>
+          <td class="n">17</td>
+          <td class="n">5,100</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,21.8 7.4,18.3 14.8,15.8 22.2,15.6 29.5,15.3 36.9,13.2 44.3,11.8 51.7,11.6 59.1,11.2 66.5,11.0 73.8,6.8 81.2,6.4 88.6,6.0 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">13:12:47</td>
+        </tr>
+        <tr data-rank="5" data-min="70">
+          <td class="mono rank">5</td>
+          <td>0xdeadbeef</td>
+          <td class="n">15</td>
+          <td class="n">4,350</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,21.7 7.4,19.4 14.8,19.1 22.2,16.4 29.5,14.4 36.9,11.7 44.3,9.0 51.7,6.4 59.1,6.2 66.5,5.6 73.8,5.0 81.2,4.8 88.6,4.5 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">12:55:09</td>
+        </tr>
+        <tr data-rank="6" data-min="85">
+          <td class="mono rank">6</td>
+          <td>packet_loss</td>
+          <td class="n">14</td>
+          <td class="n">4,100</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,18.9 7.4,17.9 14.8,16.5 22.2,15.7 29.5,15.3 36.9,14.7 44.3,14.0 51.7,10.9 59.1,9.1 66.5,8.9 73.8,7.3 81.2,5.0 88.6,3.0 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">12:40:31</td>
+        </tr>
+        <tr data-rank="7" data-min="127">
+          <td class="mono rank">7</td>
+          <td>sudo_su</td>
+          <td class="n">13</td>
+          <td class="n">3,800</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,21.5 7.4,18.6 14.8,15.4 22.2,14.4 29.5,13.9 36.9,12.1 44.3,11.7 51.7,10.9 59.1,7.7 66.5,5.9 73.8,5.3 81.2,4.2 88.6,4.0 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">11:58:12</td>
+        </tr>
+        <tr data-rank="8" data-min="165">
+          <td class="mono rank">8</td>
+          <td>zero_day</td>
+          <td class="n">12</td>
+          <td class="n">3,500</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,19.3 7.4,18.7 14.8,16.0 22.2,14.5 29.5,14.3 36.9,13.9 44.3,11.5 51.7,11.3 59.1,11.1 66.5,10.4 73.8,6.8 81.2,6.2 88.6,5.7 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">11:20:44</td>
+        </tr>
+        <tr data-rank="9" data-min="198">
+          <td class="mono rank">9</td>
+          <td>null_pointer</td>
+          <td class="n">11</td>
+          <td class="n">3,150</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,20.4 7.4,18.6 14.8,16.9 22.2,15.0 29.5,13.8 36.9,12.5 44.3,10.4 51.7,9.7 59.1,8.2 66.5,7.7 73.8,4.5 81.2,4.3 88.6,2.7 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">10:47:03</td>
+        </tr>
+        <tr data-rank="10" data-min="230">
+          <td class="mono rank">10</td>
+          <td>fuzzy_bunny</td>
+          <td class="n">10</td>
+          <td class="n">2,900</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,19.1 7.4,17.2 14.8,17.1 22.2,16.9 29.5,16.3 36.9,16.0 44.3,14.1 51.7,13.0 59.1,10.1 66.5,9.6 73.8,8.3 81.2,5.7 88.6,3.8 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">10:15:26</td>
+        </tr>
+        <tr data-rank="11" data-min="253" data-more="1">
+          <td class="mono rank">11</td>
+          <td>heap_spray</td>
+          <td class="n">9</td>
+          <td class="n">2,600</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,19.2 7.4,18.4 14.8,16.1 22.2,14.1 29.5,13.6 36.9,13.2 44.3,11.4 51.7,11.0 59.1,9.5 66.5,6.8 73.8,6.6 81.2,6.0 88.6,3.6 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">09:52:18</td>
+        </tr>
+        <tr data-rank="12" data-min="265" data-more="1">
+          <td class="mono rank">12</td>
+          <td>bit_flip</td>
+          <td class="n">8</td>
+          <td class="n">2,250</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,20.8 7.4,20.4 14.8,20.2 22.2,16.5 29.5,15.0 36.9,13.7 44.3,13.4 51.7,11.5 59.1,10.2 66.5,6.4 73.8,6.2 81.2,4.0 88.6,3.7 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">09:40:51</td>
+        </tr>
+        <tr data-rank="13" data-min="274" data-more="1">
+          <td class="mono rank">13</td>
+          <td>tcp_syn</td>
+          <td class="n">7</td>
+          <td class="n">1,900</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,21.0 7.4,18.0 14.8,17.9 22.2,15.7 29.5,15.6 36.9,12.8 44.3,10.6 51.7,10.0 59.1,9.9 66.5,8.2 73.8,8.0 81.2,6.3 88.6,4.2 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">09:31:07</td>
+        </tr>
+        <tr data-rank="14" data-min="287" data-more="1">
+          <td class="mono rank">14</td>
+          <td>cache_miss</td>
+          <td class="n">6</td>
+          <td class="n">1,500</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,21.7 7.4,19.6 14.8,16.1 22.2,14.9 29.5,13.8 36.9,13.4 44.3,13.0 51.7,12.6 59.1,10.5 66.5,10.3 73.8,7.3 81.2,5.9 88.6,3.8 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">09:18:33</td>
+        </tr>
+        <tr data-rank="15" data-min="300" data-more="1">
+          <td class="mono rank">15</td>
+          <td>dead_code</td>
+          <td class="n">5</td>
+          <td class="n">1,100</td>
+          <td class="hide-sm spark-cell"><svg class="spark" viewBox="0 0 96 24" width="96" height="24" aria-hidden="true"><polyline points="0.0,19.6 7.4,18.4 14.8,16.9 22.2,15.0 29.5,11.9 36.9,11.2 44.3,10.5 51.7,7.6 59.1,7.4 66.5,6.4 73.8,4.7 81.2,3.6 88.6,2.5 96.0,2.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+          <td class="mono hide-sm">09:05:40</td>
+        </tr>
+        <tr id="sb-empty" hidden>
+          <td colspan="6" class="empty">No teams match. Be the first to solve something.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
   <div class="tfoot"><span id="sb-count">Showing 10 of 48 teams</span><button type="button" class="btn btn--sm" id="sb-more">Load more</button></div>
 </div>
 </main>
-<footer class="footer footer--slim"><div class="wrap footer__b"><span>&copy; 2026 Rootline. Authorized targets only.</span><ul><li><a href="rules.html">Rules</a></li><li><a href="index.html">Sign out</a></li></ul></div></footer>
+<footer class="footer footer--slim"><div class="wrap footer__b"><span>&copy; 2026 Rootline. Authorized targets only.</span><ul><li><a href="rules.html">Rules</a></li><li><a href="index.html">Sign out</a></li><li><button type="button" class="mtoggle" id="motion-toggle">Animations: on</button></li></ul></div></footer>
 <script src="assets/js/main.js"></script>
+<script data-guard>window.addEventListener("load",function(){if(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim())return;var d=document.createElement("div");d.setAttribute("style","position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;color:#111;padding:14px 18px;font:15px/1.45 system-ui,sans-serif;border-top:3px solid #c00");d.innerHTML="<b>The styles and scripts did not load.</b> Unzip the whole folder first, then open index.html from the unzipped folder. Keep the assets folder next to the pages.";document.body.appendChild(d);});</script>
 </body>
 </html>

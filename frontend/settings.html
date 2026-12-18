@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings | Rootline</title>
+<meta name="description" content="Host capture-the-flag events: challenges, teams, flag checking and live scoring in one place.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="dashboard.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18"/><path d="M12 11l-6 6"/><path d="M12 11l6 6"/><path d="M8 3h8"/></svg>
+      rootline
+    </a>
+    <ul class="menu">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="challenges.html">Challenges</a></li>
+      <li><a href="scoreboard.html">Scoreboard</a></li>
+      <li><a href="rules.html">Rules</a></li>
+    </ul>
+    <div class="nav__sp"></div>
+    <div class="nav__r">
+      <details class="who"><summary>NB</summary><div><span class="who__n">nullbyte · player</span><a href="dashboard.html">Dashboard</a><a href="challenges.html">Challenges</a><a href="team.html">My team</a><a href="profile.html">My profile</a><a href="submissions.html">My submissions</a><a href="settings.html">Settings</a><a href="index.html">Sign out</a></div></details>
+      <button class="burger" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap dash">
+  <div class="dash__head">
+    <div>
+      <h1>Settings</h1>
+      <p>Manage your account details and what you hear about.</p>
+    </div>
+  </div>
+  <div class="form">
+    <section class="pn">
+      <div class="pn__h"><h2>Account</h2></div>
+      <form class="pn__b" id="set-email-form" novalidate>
+        <div class="f">
+          <label for="set-user">Username</label>
+          <input id="set-user" type="text" value="nullbyte" disabled>
+          <p class="hint">Your username can't be changed.</p>
+        </div>
+        <div class="f">
+          <label for="set-email">Email</label>
+          <input id="set-email" type="email" value="nullbyte@uni.edu" autocomplete="email">
+          <p class="err" id="set-email-e" hidden></p>
+        </div>
+        <div class="formbar"><button type="submit" class="btn btn--w">Save email</button></div>
+      </form>
+    </section>
+    <section class="pn">
+      <div class="pn__h"><h2>Password</h2></div>
+      <form class="pn__b" id="set-pw-form" novalidate>
+        <div class="f">
+          <label for="set-cur">Current password</label>
+          <input id="set-cur" type="password" autocomplete="current-password">
+          <p class="err" id="set-cur-e" hidden></p>
+        </div>
+        <div class="f2">
+          <div class="f">
+            <label for="set-new">New password</label>
+            <input id="set-new" type="password" autocomplete="new-password">
+            <p class="err" id="set-new-e" hidden></p>
+          </div>
+          <div class="f">
+            <label for="set-new2">Confirm new password</label>
+            <input id="set-new2" type="password" autocomplete="new-password">
+            <p class="err" id="set-new2-e" hidden></p>
+          </div>
+        </div>
+        <div class="formbar"><button type="submit" class="btn btn--w">Change password</button></div>
+      </form>
+    </section>
+    <section class="pn">
+      <div class="pn__h"><h2>Notifications</h2></div>
+      <form class="pn__b" id="set-notif-form">
+        <div class="f"><label class="chk"><input type="checkbox" checked><span class="chk__box"></span><span>New announcements from the organizers</span></label></div>
+        <div class="f"><label class="chk"><input type="checkbox" checked><span class="chk__box"></span><span>A new challenge goes live</span></label></div>
+        <div class="f"><label class="chk"><input type="checkbox" checked><span class="chk__box"></span><span>Someone invites me to a team</span></label></div>
+        <div class="f"><label class="chk"><input type="checkbox"><span class="chk__box"></span><span>My team's rank changes</span></label></div>
+        <div class="formbar"><button type="submit" class="btn btn--w">Save preferences</button></div>
+      </form>
+    </section>
+    <section class="pn pn--danger">
+      <div class="pn__h"><h2>Delete account</h2></div>
+      <div class="pn__b">
+        <p class="stack-hint">This removes your account and takes you off your team. Points your team earned stay on the scoreboard.</p>
+        <button type="button" class="btn btn--del" data-act="delete-account">Delete my account</button>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="footer footer--slim"><div class="wrap footer__b"><span>&copy; 2026 Rootline. Authorized targets only.</span><ul><li><a href="rules.html">Rules</a></li><li><a href="index.html">Sign out</a></li><li><button type="button" class="mtoggle" id="motion-toggle">Animations: on</button></li></ul></div></footer>
+<script src="assets/js/main.js"></script>
+<script data-guard>window.addEventListener("load",function(){if(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim())return;var d=document.createElement("div");d.setAttribute("style","position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;color:#111;padding:14px 18px;font:15px/1.45 system-ui,sans-serif;border-top:3px solid #c00");d.innerHTML="<b>The styles and scripts did not load.</b> Unzip the whole folder first, then open index.html from the unzipped folder. Keep the assets folder next to the pages.";document.body.appendChild(d);});</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset password | Rootline</title>
+<meta name="description" content="Host capture-the-flag events: challenges, teams, flag checking and live scoring in one place.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="banner">Spring CTF registration is open.<a href="register.html">Register now</a></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18"/><path d="M12 11l-6 6"/><path d="M12 11l6 6"/><path d="M8 3h8"/></svg>
+      rootline
+    </a>
+    <ul class="menu">
+      <li><button class="caret">Platform</button>
+        <div class="drop">
+          <a href="index.html#platform"><b>Challenge board</b><span>Categories, difficulty, hints and files</span></a>
+          <a href="index.html#platform"><b>Flag checking</b><span>Instant checks and points</span></a>
+          <a href="index.html#platform"><b>Dynamic scoring</b><span>Points that change with solves</span></a>
+          <a href="index.html#platform"><b>Activity log</b><span>Submissions, logins and admin changes</span></a>
+        </div></li>
+      <li><button class="caret">Categories</button>
+        <div class="drop">
+          <a href="index.html#categories"><b>Web exploitation</b><span>Injection, auth bypass, XSS</span></a>
+          <a href="index.html#categories"><b>Cryptography</b><span>Ciphers, hashes, key misuse</span></a>
+          <a href="index.html#categories"><b>Forensics</b><span>Disk, memory and packet analysis</span></a>
+          <a href="index.html#categories"><b>Reverse and pwn</b><span>Binaries, memory and shellcode</span></a>
+        </div></li>
+      <li><a href="rules.html">Rules</a></li>
+      <li class="menu__m"><a href="login.html">Sign in</a></li>
+    </ul>
+    <div class="nav__sp"></div>
+    <div class="nav__r">
+      <a class="btn hide-s" href="login.html">Sign in</a>
+      <a class="btn btn--w" href="register.html">Join event</a>
+      <button class="burger" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="auth">
+  <div class="wrap">
+    <div class="auth__head">
+      <h1>Reset your password</h1>
+      <p>Enter your email and we'll send you a link to choose a new one.</p>
+    </div>
+    <form class="sform" id="forgot-form" novalidate>
+      <div class="alert" id="fg-alert" role="alert" hidden></div>
+      <div class="f">
+        <label for="fg-email">Email</label>
+        <input id="fg-email" type="email" autocomplete="email" required aria-describedby="fg-email-e">
+        <p class="err" id="fg-email-e" hidden></p>
+      </div>
+      <button class="btn btn--w btn--lg btn--block" type="submit">Send reset link</button>
+      <p class="alt">Remembered it? <a class="lnk" href="login.html">Back to sign in</a></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__g">
+      <div class="footer__a">
+        <a href="index.html" class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18"/><path d="M12 11l-6 6"/><path d="M12 11l6 6"/><path d="M8 3h8"/></svg>rootline</a>
+        <p>Secure CTF Hosting and Scoring Platform. A university ethical hacking project.</p>
+        <span class="status"><i></i>All systems operational</span>
+      </div>
+      <div><h4>Platform</h4><ul><li><a href="index.html#platform">Challenge board</a></li><li><a href="index.html#platform">Flag checking</a></li><li><a href="index.html#platform">Scoring</a></li><li><a href="index.html#platform">Activity log</a></li></ul></div>
+      <div><h4>Categories</h4><ul><li><a href="index.html#categories">Web</a></li><li><a href="index.html#categories">Crypto</a></li><li><a href="index.html#categories">Forensics</a></li><li><a href="index.html#categories">Reverse and pwn</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="rules.html">Rules</a></li><li><a href="rules.html#scope">Authorized targets</a></li><li><a href="rules.html#fair">Fair play</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="login.html">Sign in</a></li><li><a href="register.html">Register</a></li></ul></div>
+    </div>
+    <div class="footer__b"><span>&copy; 2026 Secure CTF Hosting and Scoring Platform. Authorized targets only.</span><ul><li><a href="rules.html">Rules</a></li><li><button type="button" class="mtoggle" id="motion-toggle">Animations: on</button></li></ul></div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script data-guard>window.addEventListener("load",function(){if(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim())return;var d=document.createElement("div");d.setAttribute("style","position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;color:#111;padding:14px 18px;font:15px/1.45 system-ui,sans-serif;border-top:3px solid #c00");d.innerHTML="<b>The styles and scripts did not load.</b> Unzip the whole folder first, then open index.html from the unzipped folder. Keep the assets folder next to the pages.";document.body.appendChild(d);});</script>
+</body>
+</html>

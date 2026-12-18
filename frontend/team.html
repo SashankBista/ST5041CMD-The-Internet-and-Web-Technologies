@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My team | Rootline</title>
+<meta name="description" content="Host capture-the-flag events: challenges, teams, flag checking and live scoring in one place.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="dashboard.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18"/><path d="M12 11l-6 6"/><path d="M12 11l6 6"/><path d="M8 3h8"/></svg>
+      rootline
+    </a>
+    <ul class="menu">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="challenges.html">Challenges</a></li>
+      <li><a href="scoreboard.html">Scoreboard</a></li>
+      <li><a href="rules.html">Rules</a></li>
+    </ul>
+    <div class="nav__sp"></div>
+    <div class="nav__r">
+      <details class="who"><summary>NB</summary><div><span class="who__n">nullbyte · player</span><a href="dashboard.html">Dashboard</a><a href="challenges.html">Challenges</a><a href="team.html">My team</a><a href="profile.html">My profile</a><a href="submissions.html">My submissions</a><a href="settings.html">Settings</a><a href="index.html">Sign out</a></div></details>
+      <button class="burger" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap dash">
+  <div class="dash__head">
+    <div>
+      <h1>Team nullbyte</h1>
+      <p>You are the captain. Teams have up to four players.</p>
+    </div>
+    <div class="row2">
+      <button type="button" class="btn" data-act="leave">Leave team</button>
+      <button type="button" class="btn btn--w" data-act="team-invite">Invite player</button>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="kpi__l">Rank</div><div class="kpi__n">#3</div><div class="kpi__d">250 points behind #2</div></div>
+    <div class="kpi"><div class="kpi__l">Points</div><div class="kpi__n">5,700</div><div class="kpi__d">includes -100 for hints</div></div>
+    <div class="kpi"><div class="kpi__l">Solves</div><div class="kpi__n">19</div><div class="kpi__d">of 24 total</div></div>
+    <div class="kpi"><div class="kpi__l">Members</div><div class="kpi__n" id="team-count">3 of 4</div><div class="kpi__d">1 open slot</div></div>
+  </div>
+  <div class="team-grid">
+    <section class="pn" id="members">
+      <div class="pn__h"><h2>Members</h2><span class="st st--ok" id="team-chip">3 of 4</span></div>
+      <div class="tm" data-member="nullbyte">
+        <div class="tm__l"><a href="profile.html?u=nullbyte">nullbyte</a> <span class="sub">you</span><span class="st st--warn">captain</span></div>
+        <div class="tm__r"><span class="mono">9 solves</span><span class="mono">2,500 pts</span></div>
+      </div>
+      <div class="tm" data-member="kernel_panic">
+        <div class="tm__l"><a href="profile.html?u=kernel_panic">kernel_panic</a><span class="st">member</span></div>
+        <div class="tm__r"><span class="mono">5 solves</span><span class="mono">1,650 pts</span><button type="button" class="btn btn--sm btn--del" data-act="remove-member" data-name="kernel_panic">Remove</button></div>
+      </div>
+      <div class="tm" data-member="root_cause">
+        <div class="tm__l"><a href="profile.html?u=root_cause">root_cause</a><span class="st">member</span></div>
+        <div class="tm__r"><span class="mono">5 solves</span><span class="mono">1,650 pts</span><button type="button" class="btn btn--sm btn--del" data-act="remove-member" data-name="root_cause">Remove</button></div>
+      </div>
+      <div class="tm tm--open"><div class="tm__l"><span class="mute">Open slot</span></div><div class="tm__r"><button type="button" class="btn btn--sm" data-act="team-invite">Invite player</button></div></div>
+    </section>
+    <div class="team-side">
+      <section class="pn">
+        <div class="pn__h"><h2>Invite code</h2></div>
+        <div class="pn__b"><p class="stack-hint">Share this with someone who should join your team.</p></div>
+        <div class="code-line"><span class="invite-code">7K3F-92QX</span><button type="button" data-copy="7K3F-92QX">Copy</button></div>
+      </section>
+      <section class="pn">
+        <div class="pn__h"><h2>Solves by member</h2></div>
+        <div class="pn__b"><div class="pg"><span>nullbyte</span><div class="pg__t"><i style="--w:100%"></i></div><span class="pg__n">9</span></div><div class="pg"><span>kernel_panic</span><div class="pg__t"><i style="--w:56%"></i></div><span class="pg__n">5</span></div><div class="pg"><span>root_cause</span><div class="pg__t"><i style="--w:56%"></i></div><span class="pg__n">5</span></div></div>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="footer footer--slim"><div class="wrap footer__b"><span>&copy; 2026 Rootline. Authorized targets only.</span><ul><li><a href="rules.html">Rules</a></li><li><a href="index.html">Sign out</a></li><li><button type="button" class="mtoggle" id="motion-toggle">Animations: on</button></li></ul></div></footer>
+<script src="assets/js/main.js"></script>
+<script data-guard>window.addEventListener("load",function(){if(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim())return;var d=document.createElement("div");d.setAttribute("style","position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;color:#111;padding:14px 18px;font:15px/1.45 system-ui,sans-serif;border-top:3px solid #c00");d.innerHTML="<b>The styles and scripts did not load.</b> Unzip the whole folder first, then open index.html from the unzipped folder. Keep the assets folder next to the pages.";document.body.appendChild(d);});</script>
+</body>
+</html>

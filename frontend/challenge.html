@@ -5,16 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Challenge | Rootline</title>
 <meta name="description" content="Host capture-the-flag events: challenges, teams, flag checking and live scoring in one place.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a href="index.html" class="brand">
+    <a href="dashboard.html" class="brand">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18"/><path d="M12 11l-6 6"/><path d="M12 11l6 6"/><path d="M8 3h8"/></svg>
       rootline
     </a>
@@ -26,7 +23,7 @@
     </ul>
     <div class="nav__sp"></div>
     <div class="nav__r">
-      <details class="who"><summary>NB</summary><div><span class="who__n">nullbyte · player</span><a href="dashboard.html">Dashboard</a><a href="submissions.html">My submissions</a><a href="challenges.html">Challenges</a><a href="index.html">Sign out</a></div></details>
+      <details class="who"><summary>NB</summary><div><span class="who__n">nullbyte · player</span><a href="dashboard.html">Dashboard</a><a href="challenges.html">Challenges</a><a href="team.html">My team</a><a href="profile.html">My profile</a><a href="submissions.html">My submissions</a><a href="settings.html">Settings</a><a href="index.html">Sign out</a></div></details>
       <button class="burger" aria-label="Menu">Menu</button>
     </div>
   </div>
@@ -63,6 +60,8 @@
       <section class="pn">
         <div class="pn__h"><h2>Solves</h2><span class="mono pts" id="chal-solves"></span></div>
         <div class="li"><div class="li__t"><b id="fb-team"></b><span>First blood</span></div><span class="li__r" id="fb-time"></span></div>
+        <div class="grp" id="recent-h">Recent solves</div>
+        <div id="recent-solves"></div>
         <div class="pn__f" id="chal-diff"></div>
       </section>
     </aside>
@@ -70,7 +69,8 @@
 </div>
 <script src="assets/js/data.js"></script>
 </main>
-<footer class="footer footer--slim"><div class="wrap footer__b"><span>&copy; 2026 Rootline. Authorized targets only.</span><ul><li><a href="rules.html">Rules</a></li><li><a href="index.html">Sign out</a></li></ul></div></footer>
+<footer class="footer footer--slim"><div class="wrap footer__b"><span>&copy; 2026 Rootline. Authorized targets only.</span><ul><li><a href="rules.html">Rules</a></li><li><a href="index.html">Sign out</a></li><li><button type="button" class="mtoggle" id="motion-toggle">Animations: on</button></li></ul></div></footer>
 <script src="assets/js/main.js"></script>
+<script data-guard>window.addEventListener("load",function(){if(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim())return;var d=document.createElement("div");d.setAttribute("style","position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;color:#111;padding:14px 18px;font:15px/1.45 system-ui,sans-serif;border-top:3px solid #c00");d.innerHTML="<b>The styles and scripts did not load.</b> Unzip the whole folder first, then open index.html from the unzipped folder. Keep the assets folder next to the pages.";document.body.appendChild(d);});</script>
 </body>
 </html>
