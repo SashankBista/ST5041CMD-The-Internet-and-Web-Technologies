@@ -5,16 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Challenges | Rootline</title>
 <meta name="description" content="Host capture-the-flag events: challenges, teams, flag checking and live scoring in one place.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a href="../index.html" class="brand">
+    <a href="index.html" class="brand">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18"/><path d="M12 11l-6 6"/><path d="M12 11l6 6"/><path d="M8 3h8"/></svg>
       rootline
     </a>
@@ -72,7 +69,7 @@
           <tbody>
             <tr data-row data-name="Cookie monster" data-cat="web" data-status="live">
               <td class="mono hide-lg">1</td>
-              <td>Cookie monster</td>
+              <td><a href="challenge-form.html?id=1">Cookie monster</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{cookies_are_not_secrets}">FLAG{cookies_are_not_secrets}</span></td>
               <td>web</td>
               <td class="d-easy hide-md">easy</td>
@@ -89,7 +86,7 @@
             </tr>
             <tr data-row data-name="Login bypass" data-cat="web" data-status="live">
               <td class="mono hide-lg">2</td>
-              <td>Login bypass</td>
+              <td><a href="challenge-form.html?id=2">Login bypass</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{or_1_equals_1}">FLAG{or_1_equals_1}</span></td>
               <td>web</td>
               <td class="d-med hide-md">medium</td>
@@ -106,7 +103,7 @@
             </tr>
             <tr data-row data-name="Template trouble" data-cat="web" data-status="live">
               <td class="mono hide-lg">3</td>
-              <td>Template trouble</td>
+              <td><a href="challenge-form.html?id=3">Template trouble</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{ssti_is_fun}">FLAG{ssti_is_fun}</span></td>
               <td>web</td>
               <td class="d-hard hide-md">hard</td>
@@ -123,7 +120,7 @@
             </tr>
             <tr data-row data-name="Caesar's second try" data-cat="crypto" data-status="live">
               <td class="mono hide-lg">4</td>
-              <td>Caesar's second try</td>
+              <td><a href="challenge-form.html?id=4">Caesar's second try</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{rot13_again}">FLAG{rot13_again}</span></td>
               <td>crypto</td>
               <td class="d-easy hide-md">easy</td>
@@ -140,7 +137,7 @@
             </tr>
             <tr data-row data-name="Weak RSA" data-cat="crypto" data-status="live">
               <td class="mono hide-lg">5</td>
-              <td>Weak RSA</td>
+              <td><a href="challenge-form.html?id=5">Weak RSA</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{small_primes_big_problem}">FLAG{small_primes_big_problem}</span></td>
               <td>crypto</td>
               <td class="d-med hide-md">medium</td>
@@ -157,7 +154,7 @@
             </tr>
             <tr data-row data-name="XOR everything" data-cat="crypto" data-status="live">
               <td class="mono hide-lg">6</td>
-              <td>XOR everything</td>
+              <td><a href="challenge-form.html?id=6">XOR everything</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{key_reuse_hurts}">FLAG{key_reuse_hurts}</span></td>
               <td>crypto</td>
               <td class="d-med hide-md">medium</td>
@@ -174,7 +171,7 @@
             </tr>
             <tr data-row data-name="Ghost in the pcap" data-cat="forensics" data-status="live">
               <td class="mono hide-lg">7</td>
-              <td>Ghost in the pcap</td>
+              <td><a href="challenge-form.html?id=7">Ghost in the pcap</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{follow_the_stream}">FLAG{follow_the_stream}</span></td>
               <td>forensics</td>
               <td class="d-med hide-md">medium</td>
@@ -191,7 +188,7 @@
             </tr>
             <tr data-row data-name="Hidden layers" data-cat="forensics" data-status="live">
               <td class="mono hide-lg">8</td>
-              <td>Hidden layers</td>
+              <td><a href="challenge-form.html?id=8">Hidden layers</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{layers_of_lies}">FLAG{layers_of_lies}</span></td>
               <td>forensics</td>
               <td class="d-easy hide-md">easy</td>
@@ -208,7 +205,7 @@
             </tr>
             <tr data-row data-name="Strings attached" data-cat="reverse" data-status="live">
               <td class="mono hide-lg">9</td>
-              <td>Strings attached</td>
+              <td><a href="challenge-form.html?id=9">Strings attached</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{strings_dont_lie}">FLAG{strings_dont_lie}</span></td>
               <td>reverse</td>
               <td class="d-easy hide-md">easy</td>
@@ -225,7 +222,7 @@
             </tr>
             <tr data-row data-name="Crackme.exe" data-cat="reverse" data-status="live">
               <td class="mono hide-lg">10</td>
-              <td>Crackme.exe</td>
+              <td><a href="challenge-form.html?id=10">Crackme.exe</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{serial_number_found}">FLAG{serial_number_found}</span></td>
               <td>reverse</td>
               <td class="d-hard hide-md">hard</td>
@@ -242,7 +239,7 @@
             </tr>
             <tr data-row data-name="Stack smash 101" data-cat="pwn" data-status="live">
               <td class="mono hide-lg">11</td>
-              <td>Stack smash 101</td>
+              <td><a href="challenge-form.html?id=11">Stack smash 101</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{return_to_sender}">FLAG{return_to_sender}</span></td>
               <td>pwn</td>
               <td class="d-hard hide-md">hard</td>
@@ -259,7 +256,7 @@
             </tr>
             <tr data-row data-name="Heap of trouble" data-cat="pwn" data-status="scheduled">
               <td class="mono hide-lg">12</td>
-              <td>Heap of trouble</td>
+              <td><a href="challenge-form.html?id=12">Heap of trouble</a></td>
               <td class="mono clip"><span class="mute">not set</span></td>
               <td>pwn</td>
               <td class="d-hard hide-md">hard</td>
@@ -276,7 +273,7 @@
             </tr>
             <tr data-row data-name="Final boss" data-cat="misc" data-status="hidden">
               <td class="mono hide-lg">13</td>
-              <td>Final boss</td>
+              <td><a href="challenge-form.html?id=13">Final boss</a></td>
               <td class="mono clip"><span class="flagtxt" title="FLAG{the_end_is_near}">FLAG{the_end_is_near}</span></td>
               <td>misc</td>
               <td class="d-hard hide-md">hard</td>
@@ -305,7 +302,8 @@
   </div>
 </div>
 </main>
-<footer class="footer footer--slim"><div class="wrap footer__b"><span>&copy; 2026 Rootline. Authorized targets only.</span><ul><li><a href="../rules.html">Rules</a></li><li><a href="../index.html">Sign out</a></li></ul></div></footer>
+<footer class="footer footer--slim"><div class="wrap footer__b"><span>&copy; 2026 Rootline. Authorized targets only.</span><ul><li><a href="../rules.html">Rules</a></li><li><a href="../index.html">Sign out</a></li><li><button type="button" class="mtoggle" id="motion-toggle">Animations: on</button></li></ul></div></footer>
 <script src="../assets/js/main.js"></script>
+<script data-guard>window.addEventListener("load",function(){if(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim())return;var d=document.createElement("div");d.setAttribute("style","position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;color:#111;padding:14px 18px;font:15px/1.45 system-ui,sans-serif;border-top:3px solid #c00");d.innerHTML="<b>The styles and scripts did not load.</b> Unzip the whole folder first, then open index.html from the unzipped folder. Keep the assets folder next to the pages.";document.body.appendChild(d);});</script>
 </body>
 </html>
